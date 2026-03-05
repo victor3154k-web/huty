@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-amoled-bg: #000000;
+  --color-amoled-surface: #0a0a0a;
+  --color-amoled-border: rgba(255, 255, 255, 0.08);
+  --color-amoled-accent: #10b981;
+
+  @keyframes secret-border {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes emoji-float {
+    0%, 100% { transform: translate3d(-50%, 0, 0) rotate(0deg); }
+    33% { transform: translate3d(-55%, -4px, 0) rotate(-8deg); }
+    66% { transform: translate3d(-45%, 4px, 0) rotate(8deg); }
+  }
+
+  @keyframes fire-flicker {
+    0%, 100% { 
+      filter: blur(8px) brightness(1);
+      transform: scale(1);
+    }
+    50% { 
+      filter: blur(12px) brightness(1.2);
+      transform: scale(1.02);
+    }
+  }
+}
+
+@layer utilities {
+  .secret-border-container {
+    position: relative;
+    padding: 3px;
+    background: linear-gradient(90deg, #ef4444, #000, #ef4444, #000);
+    background-size: 300% 300%;
+    animation: secret-border 4s linear infinite;
+    border-radius: 1.5rem;
+    transition: all 0.5s ease;
+  }
+
+  .secret-border-container::before,
+  .secret-border-container::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 1.6rem;
+    background: radial-gradient(circle at 50% 50%, #ef4444 0%, transparent 70%);
+    filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform, filter, opacity;
+  }
+
+  .secret-border-container::before {
+    animation: fire-flicker 1.5s ease-in-out infinite;
+    opacity: 0.5;
+  }
+
+  .secret-border-container::after {
+    animation: fire-flicker 2s ease-in-out infinite reverse;
+    opacity: 0.3;
+    background: radial-gradient(circle at 50% 50%, #f97316 0%, transparent 70%);
+  }
+
+  .secret-emoji {
+    position: absolute;
+    left: 50%;
+    z-index: 10;
+    font-size: 14px;
+    filter: drop-shadow(0 0 5px #ef4444);
+    pointer-events: none;
+    white-space: nowrap;
+    will-change: transform;
+  }
+
+  .secret-emoji.top {
+    top: -18px;
+    animation: emoji-float 3s ease-in-out infinite;
+  }
+
+  .secret-emoji.bottom {
+    bottom: -18px;
+    animation: emoji-float 3.5s ease-in-out infinite reverse;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-amoled-bg text-white font-sans antialiased selection:bg-amoled-accent/30;
+  }
+}
+
+.amoled-card {
+  @apply bg-amoled-surface border border-amoled-border rounded-2xl p-6 transition-all duration-300 hover:border-amoled-accent/30;
+}
